@@ -16,6 +16,11 @@ move up the scoreboard.
 Run the `.exe`: no install is needed, but you do need a language installed to submit solutions. `--demo`
 opens a temporary database with fictional sample data.
 
+## Download
+
+Windows: get the `.exe` from [Releases](https://github.com/Apurba94/contest-arena/releases/latest) and double-click it. No installation or Python is needed.
+Windows may show a SmartScreen warning the first time because the program is not code-signed: choose *More info*, then *Run anyway*.
+
 ## From source
 
 ```bash
