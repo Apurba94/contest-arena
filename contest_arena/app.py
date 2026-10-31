@@ -1,7 +1,6 @@
 """Contest Arena desktop program."""
 import datetime
 import random
-import threading
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
@@ -140,10 +139,10 @@ class Submitter(ttk.Frame):
         self.button.configure(state="disabled")
         self.result.set("Judging...")
 
-        def work():
-            v = jd.judge(path, lang, tests, tl, lambda i, n: self.after(0, self.result.set, "Running test %d of %d" % (i, n)))
-            self.after(0, self.finished, pid, path, lang, v)
-        threading.Thread(target=work, daemon=True).start()
+        def work(post):
+            v = jd.judge(path, lang, tests, tl, lambda i, n: post(self.result.set, "Running test %d of %d" % (i, n)))
+            post(self.finished, pid, path, lang, v)
+        ak.Worker(self, work)
 
     def finished(self, pid, path, lang, v):
         self.button.configure(state="normal")
